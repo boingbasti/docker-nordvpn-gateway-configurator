@@ -22,7 +22,19 @@ function toggleFields() {
     if (whisperUnsupported && techSelect.value === 'NordWhisper') techSelect.value = 'NordLynx';
 
     const tech = techSelect.value;
-    
+
+    // Post-quantum encryption only works with NordLynx (NordVPN 6.2+)
+    const pqBox = document.getElementById('postQuantum');
+    if (tech !== 'NordLynx') {
+        if (!pqBox.disabled) pqBox.dataset.prev = pqBox.checked ? '1' : '0';
+        pqBox.checked = false;
+        pqBox.disabled = true;
+    } else if (pqBox.disabled) {
+        // Back to NordLynx: restore the user's previous choice
+        pqBox.disabled = false;
+        pqBox.checked = pqBox.dataset.prev !== '0';
+    }
+
     // Show/Hide Macvlan
     document.getElementById('macvlanSettings').style.display = (mode === 'advanced') ? 'block' : 'none';
     document.getElementById('routingCard').style.display = (mode === 'advanced') ? 'block' : 'none';

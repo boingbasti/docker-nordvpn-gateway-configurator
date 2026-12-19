@@ -75,6 +75,7 @@ The tool actively prevents configuration errors:
 | **OpenVPN** | If 'OpenVPN' is selected as technology, the **Protocol** (UDP/TCP) dropdown automatically appears. |
 | **Obfuscated** | Selecting the 'Obfuscated' group automatically switches the technology to **NordWhisper** (required since NordVPN 6.x) and locks the technology field. |
 | **Double VPN / Onion** | NordWhisper is not available for these groups and is disabled in the technology dropdown. |
+| **Post-Quantum** | Only available with NordLynx. Selecting OpenVPN or NordWhisper disables the option (generates `POST_QUANTUM=off`); switching back to NordLynx restores your previous choice. |
 | **Smart Selection** | If 'Smart Server Selection' is disabled, related fields (Check Interval) are hidden to keep the UI clean. |
 | **Token Safety** | The token input field is **locked** until 'Embed Token' is checked. Unchecking clears the field automatically. |
 | **AdGuard** | If AdGuard is enabled, the generator ensures it is attached via `network_mode: service:vpn` to prevent DNS leaks. |
